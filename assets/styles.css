@@ -1,0 +1,338 @@
+/* AgriInsight Analytics - Accessible Deep-Green & Off-White Visual Identity */
+
+:root {
+    --agri-primary: #1B4332;
+    --agri-secondary: #2D6A4F;
+    --agri-soft: #52B788;
+    --agri-mint: #D8F3DC;
+    --agri-bg: #F8FAF7;
+    --agri-card: #FFFFFF;
+    --agri-border: #D5E2D8;
+    --agri-amber: #B45309;
+    --agri-text: #1E293B;
+    --agri-muted: #475569;
+}
+
+/* Global canvas & header */
+.stApp {
+    background-color: var(--agri-bg);
+    color: var(--agri-text);
+}
+
+header[data-testid="stHeader"] {
+    background-color: rgba(248, 250, 247, 0.92);
+    border-bottom: 1px solid var(--agri-border);
+}
+
+header[data-testid="stHeader"] button,
+header[data-testid="stHeader"] svg {
+    color: var(--agri-primary) !important;
+    fill: currentColor;
+}
+
+/* Main area typography & code tags */
+.main h1, .main h2, .main h3, .main h4,
+[data-testid="stAppViewContainer"] h1,
+[data-testid="stAppViewContainer"] h2,
+[data-testid="stAppViewContainer"] h3 {
+    color: var(--agri-primary);
+}
+
+[data-testid="stAppViewContainer"] code {
+    background-color: #E6F2EA;
+    color: #1B4332;
+    padding: 0.12rem 0.35rem;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+/* Primary & Secondary Buttons in main content */
+[data-testid="stMain"] button[kind="primary"],
+[data-testid="stMain"] .stFormSubmitButton button {
+    background-color: var(--agri-primary) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--agri-primary) !important;
+    font-weight: 600;
+}
+
+[data-testid="stMain"] button[kind="primary"]:hover,
+[data-testid="stMain"] .stFormSubmitButton button:hover {
+    background-color: var(--agri-secondary) !important;
+    border-color: var(--agri-secondary) !important;
+}
+
+[data-testid="stMain"] button[kind="secondary"],
+[data-testid="stMain"] .stDownloadButton button {
+    background-color: #FFFFFF !important;
+    color: var(--agri-primary) !important;
+    border: 1px solid var(--agri-secondary) !important;
+    font-weight: 600;
+}
+
+[data-testid="stMain"] button[kind="secondary"]:hover,
+[data-testid="stMain"] .stDownloadButton button:hover {
+    background-color: #EDF7F0 !important;
+}
+
+/* Sidebar container (scoped selectors only - never clobber inputs/buttons) */
+section[data-testid="stSidebar"] {
+    background-color: #163326;
+    border-right: 1px solid #0F241B;
+}
+
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] li,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] strong,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h1,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h4,
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
+section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+section[data-testid="stSidebar"] label {
+    color: #ECFDF5 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] code {
+    background-color: rgba(216, 243, 220, 0.18) !important;
+    color: #D8F3DC !important;
+    border: 1px solid rgba(183, 228, 199, 0.25);
+    padding: 0.1rem 0.35rem;
+    border-radius: 5px;
+}
+
+section[data-testid="stSidebar"] hr {
+    border-color: rgba(216, 243, 220, 0.22) !important;
+}
+
+/* Sidebar navigation links */
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"] {
+    border-radius: 8px;
+    margin-bottom: 2px;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"] span {
+    color: #E2F5EA !important;
+    font-weight: 500;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"]:hover {
+    background-color: rgba(82, 183, 136, 0.18) !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"][aria-current="page"] {
+    background-color: rgba(82, 183, 136, 0.30) !important;
+    border-left: 4px solid #52B788;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"][aria-current="page"] span {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-headerNoPadding"],
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] svg {
+    color: #ECFDF5 !important;
+    fill: currentColor;
+}
+
+/* Sidebar inputs & selects: crisp dark text on white surface */
+section[data-testid="stSidebar"] input,
+section[data-testid="stSidebar"] textarea {
+    background-color: #FFFFFF !important;
+    color: #1E293B !important;
+    -webkit-text-fill-color: #1E293B !important;
+    caret-color: #1B4332 !important;
+}
+
+section[data-testid="stSidebar"] input::placeholder {
+    color: #64748B !important;
+    -webkit-text-fill-color: #64748B !important;
+}
+
+section[data-testid="stSidebar"] [data-baseweb="input"],
+section[data-testid="stSidebar"] [data-baseweb="base-input"],
+section[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    border: 1px solid #52B788 !important;
+    color: #1E293B !important;
+}
+
+section[data-testid="stSidebar"] [data-baseweb="select"] span,
+section[data-testid="stSidebar"] [data-baseweb="select"] div {
+    color: #1E293B !important;
+}
+
+section[data-testid="stSidebar"] [data-baseweb="tag"] {
+    background-color: #D8F3DC !important;
+    color: #1B4332 !important;
+}
+
+section[data-testid="stSidebar"] [data-baseweb="tag"] span {
+    color: #1B4332 !important;
+}
+
+/* Sidebar buttons: crisp white text on forest-emerald background */
+section[data-testid="stSidebar"] .stButton button,
+section[data-testid="stSidebar"] .stFormSubmitButton button {
+    background-color: #2D6A4F !important;
+    color: #FFFFFF !important;
+    border: 1px solid #52B788 !important;
+    font-weight: 600 !important;
+}
+
+section[data-testid="stSidebar"] .stButton button:hover,
+section[data-testid="stSidebar"] .stFormSubmitButton button:hover {
+    background-color: #40916C !important;
+    border-color: #74C69D !important;
+}
+
+section[data-testid="stSidebar"] .stButton button p,
+section[data-testid="stSidebar"] .stFormSubmitButton button p {
+    color: #FFFFFF !important;
+}
+
+/* Sidebar form border & alerts */
+section[data-testid="stSidebar"] [data-testid="stForm"] {
+    border: 1px solid rgba(216, 243, 220, 0.25) !important;
+    background-color: rgba(15, 36, 27, 0.45);
+    border-radius: 10px;
+}
+
+section[data-testid="stSidebar"] [data-testid="stAlert"] p {
+    color: #FFFFFF !important;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 0.4rem;
+    border-bottom: 1px solid var(--agri-border);
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: var(--agri-muted);
+    font-weight: 600;
+    padding: 0.5rem 0.9rem;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--agri-primary) !important;
+    border-bottom: 3px solid var(--agri-primary) !important;
+}
+
+/* Static tables (st.table) */
+[data-testid="stTable"] table thead th {
+    background-color: var(--agri-primary) !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stTable"] table tbody td {
+    background-color: #FFFFFF !important;
+    color: var(--agri-text) !important;
+}
+
+/* Custom Cards & Hero Components */
+.agri-hero {
+    background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%);
+    color: #FFFFFF;
+    padding: 1.5rem 1.75rem;
+    border-radius: 14px;
+    border: 1px solid #163729;
+    box-shadow: 0 4px 14px rgba(27, 67, 50, 0.12);
+    margin-bottom: 1.25rem;
+}
+
+.agri-hero h1, .agri-hero h2, .agri-hero p {
+    color: #FFFFFF !important;
+    margin: 0;
+}
+
+.agri-hero-subtitle {
+    color: #D8F3DC !important;
+    font-size: 0.96rem;
+    margin-top: 0.35rem !important;
+}
+
+.agri-kpi-card {
+    background: var(--agri-card);
+    border: 1px solid var(--agri-border);
+    border-left: 5px solid var(--agri-secondary);
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    height: 100%;
+}
+
+.agri-kpi-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--agri-muted);
+    margin-bottom: 0.25rem;
+}
+
+.agri-kpi-value {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--agri-primary);
+    line-height: 1.2;
+}
+
+.agri-kpi-note {
+    font-size: 0.78rem;
+    color: var(--agri-muted);
+    margin-top: 0.35rem;
+}
+
+.agri-badge {
+    display: inline-block;
+    padding: 0.22rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background-color: var(--agri-mint);
+    color: var(--agri-primary);
+    border: 1px solid #B7E4C7;
+}
+
+.agri-badge-warn {
+    background-color: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FDE68A;
+}
+
+.agri-caveat-box {
+    background-color: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-left: 5px solid #D97706;
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    color: #78350F;
+    font-size: 0.9rem;
+    margin: 0.75rem 0;
+}
+
+.agri-info-box {
+    background-color: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    border-left: 5px solid #1B4332;
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    color: #14532D;
+    font-size: 0.9rem;
+    margin: 0.75rem 0;
+}
+
+.agri-footer {
+    margin-top: 2rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--agri-border);
+    font-size: 0.8rem;
+    color: var(--agri-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}

@@ -1,0 +1,1 @@
+"""AgriInsight Analytics core package."""
