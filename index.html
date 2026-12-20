@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AgriInsight Analytics — Interactive Agricultural Data Analytics & Crop Productivity Intelligence Platform" />
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <title>AgriInsight Analytics — Interactive Browser Explorer</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./vendor/plotly.min.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-row">
+          <img src="./assets/logo.png" alt="AgriInsight Logo" class="brand-logo" />
+          <div>
+            <div class="brand-title">AgriInsight Analytics</div>
+            <div class="brand-sub">GitHub Pages Live Explorer</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sidebar-section-title">Global Analytical Filters</div>
+          <label class="checkbox-pill">
+            <input type="checkbox" id="filter-punjab" />
+            <span>Punjab Case Study Focus</span>
+          </label>
+        </div>
+
+        <div>
+          <div class="filter-group">
+            <label>Year Range</label>
+            <div class="year-row">
+              <select id="filter-yr-min" class="filter-select" aria-label="Start year"></select>
+              <select id="filter-yr-max" class="filter-select" aria-label="End year"></select>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-state">State</label>
+            <select id="filter-state" class="filter-select"></select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-crop">Crop</label>
+            <select id="filter-crop" class="filter-select"></select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-season">Season</label>
+            <select id="filter-season" class="filter-select"></select>
+          </div>
+
+          <button type="button" id="btn-reset-filters" class="sidebar-btn">Reset All Filters</button>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.5rem;">
+          <div class="sidebar-section-title">Published Reports</div>
+          <a href="./reports/AgriInsight_Sample_Report.pdf" download class="sidebar-btn sidebar-btn--ghost">Download PDF Report</a>
+          <a href="./reports/AgriInsight_Sample_Report.xlsx" download class="sidebar-btn sidebar-btn--ghost">Download Excel Workbook</a>
+        </div>
+
+        <div class="sidebar-meta">
+          <strong>Live Browser Mode:</strong> Powered directly by tracked CSVs in <code>data/processed/</code>.
+          Missing values stay <code>NULL</code> (never zero-imputed).
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="hero">
+          <div>
+            <h1>AgriInsight Analytics — Crop, Climate, Soil &amp; Mandi Intelligence</h1>
+            <p>
+              Interactive browser edition analyzing 13,000+ curated Indian agricultural records across 12 states and 36 districts (2015–2024).
+              For Argon2 RBAC login, CSV/Excel Cleaning Studio, and Scikit-Learn holdout forecasting, run the 10-page Streamlit app locally, via Docker, or on Streamlit Cloud.
+            </p>
+            <span class="hero-badge">BCA Final-Year Major Project · Live GitHub Pages Explorer</span>
+          </div>
+          <div class="hero-actions">
+            <a href="https://github.com/rajvardhan0105/AgriInsight-Analytics" target="_blank" rel="noopener noreferrer" class="btn btn-white">View GitHub Repo</a>
+            <a href="./reports/AgriInsight_Sample_Report.pdf" download class="btn btn-outline-light">Sample PDF</a>
+            <a href="./reports/AgriInsight_Sample_Report.xlsx" download class="btn btn-outline-light">Sample Excel</a>
+          </div>
+        </section>
+
+        <div id="loading-banner" class="loading-banner">Loading repository datasets from <code>data/processed/</code>...</div>
+
+        <nav class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="overview">Executive &amp; Production</button>
+          <button type="button" class="tab-btn" data-tab="weather">Weather &amp; Monsoon</button>
+          <button type="button" class="tab-btn" data-tab="soil">Soil Health &amp; N-P-K</button>
+          <button type="button" class="tab-btn" data-tab="market">Market Intelligence</button>
+          <button type="button" class="tab-btn" data-tab="explorer">Explorer, Reports &amp; Deploy</button>
+        </nav>
+
+        <!-- TAB 1: EXECUTIVE & PRODUCTION -->
+        <section id="tab-overview" class="tab-panel active">
+          <div id="exec-kpis" class="kpi-grid"></div>
+          <div id="exec-observations"></div>
+          <div class="caveat-box">
+            <strong>Methodological Integrity:</strong> Weighted Yield = Total Production (Tonnes) ÷ Total Cultivated Area (Hectares). Missing values remain preserved as <code>NULL</code>. Correlation does not imply causation.
+          </div>
+          <div class="card">
+            <h3>Annual Crop Production &amp; Weighted Yield Trend</h3>
+            <div id="chart-annual-trend" class="chart-box"></div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Top Crops by Production (Tonnes)</h3>
+              <div id="chart-top-crops" class="chart-box"></div>
+            </div>
+            <div class="card">
+              <h3>Top Producing States (Tonnes)</h3>
+              <div id="chart-top-states" class="chart-box"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Punjab Case Study vs Rest-of-India Weighted Yield Benchmark</h3>
+            <div id="chart-punjab-bench" class="chart-box"></div>
+            <div id="table-punjab-bench" class="table-wrap" style="margin-top:0.75rem;"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: WEATHER & MONSOON -->
+        <section id="tab-weather" class="tab-panel">
+          <div id="weather-kpis" class="kpi-grid"></div>
+          <div class="caveat-box">
+            <strong>Exploratory Climate Alignment:</strong> Rainfall–yield scatter and Pearson <em>r</em> values below align records by <code>(state, district, year)</code>. Statistical association never implies causation.
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Annual Mean District Rainfall &amp; Temperature</h3>
+              <div id="chart-weather-trend" class="chart-box"></div>
+            </div>
+            <div class="card">
+              <h3>Annual Rainfall Departure (%) &amp; Monsoon Classifier</h3>
+              <div id="chart-weather-anomaly" class="chart-box"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Exploratory Rainfall vs Weighted Yield Scatter</h3>
+            <div id="chart-weather-scatter" class="chart-box"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: SOIL HEALTH -->
+        <section id="tab-soil" class="tab-panel">
+          <div id="soil-kpis" class="kpi-grid"></div>
+          <div class="caveat-box">
+            <strong>Soil Diagnostic Caveat:</strong> N-P-K adequacy classifications use standard ICAR reference bands (N: &lt;280 / 280–560 / &gt;560, P: &lt;10 / 10–25 / &gt;25, K: &lt;110 / 110–280 / &gt;280 kg/ha) for regional exploration only. Missing rows are excluded rather than zero-filled.
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Soil Sample Distribution by pH Band</h3>
+              <div id="chart-soil-ph" class="chart-box"></div>
+            </div>
+            <div class="card">
+              <h3>N-P-K Adequacy Band Distribution (% Valid Samples)</h3>
+              <div id="chart-soil-npk" class="chart-box"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>State-Level Soil Nutrient Summary (kg/ha)</h3>
+            <div id="table-soil-summary" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: MARKET INTELLIGENCE -->
+        <section id="tab-market" class="tab-panel">
+          <div class="toolbar-row card">
+            <div class="inline-control">
+              <label for="market-commodity"><strong>Select Commodity:</strong></label>
+              <select id="market-commodity"></select>
+            </div>
+            <span style="font-size:0.8rem; color:var(--agri-muted);">Prices standardized in INR/Quintal across filtered states</span>
+          </div>
+          <div id="market-kpis" class="kpi-grid"></div>
+          <div class="card">
+            <h3>Modal Price Trend, Min–Max Spread &amp; Arrivals Volume</h3>
+            <div id="chart-market-band" class="chart-box" style="min-height:420px;"></div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Month-of-Year Seasonal Price Index (100 = Mean)</h3>
+              <div id="chart-market-seasonal" class="chart-box"></div>
+            </div>
+            <div class="card">
+              <h3>Mandi Price vs Volatility Quadrant (Bubble = Arrivals)</h3>
+              <div id="chart-market-quadrant" class="chart-box"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: EXPLORER, REPORTS & DEPLOY -->
+        <section id="tab-explorer" class="tab-panel">
+          <div class="deploy-grid">
+            <div class="card">
+              <h3>Published Reports Library</h3>
+              <p style="font-size:0.85rem; color:var(--agri-muted); margin-top:0;">Download formatted multi-sheet Excel workbooks and ReportLab PDF summaries generated by the Python engine.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <a href="./reports/AgriInsight_Sample_Report.pdf" download class="btn btn-primary">Download PDF Report</a>
+                <a href="./reports/AgriInsight_Sample_Report.xlsx" download class="btn btn-outline">Download Excel (.xlsx)</a>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Run Full 10-Page Streamlit Edition</h3>
+              <p style="font-size:0.85rem; color:var(--agri-muted); margin:0;">Includes Argon2 RBAC (<code>admin</code>/<code>analyst</code>/<code>viewer</code>), CSV/Excel Cleaning Studio, and Scikit-Learn holdout forecasting:</p>
+              <pre class="code-block">git clone https://github.com/rajvardhan0105/AgriInsight-Analytics.git
+cd AgriInsight-Analytics
+pip install -r requirements.txt
+streamlit run app.py</pre>
+            </div>
+            <div class="card">
+              <h3>Docker &amp; Streamlit Cloud</h3>
+              <p style="font-size:0.85rem; color:var(--agri-muted); margin:0;">SQLite auto-seeds on first startup inside containers and Streamlit Community Cloud (<code>app.py</code>):</p>
+              <pre class="code-block">docker build -t agriinsight-analytics .
+docker run -p 8501:8501 agriinsight-analytics</pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="toolbar-row" style="margin-bottom:0.75rem;">
+              <div class="inline-control">
+                <label for="explorer-table-select"><strong>Inspect Filtered Dataset:</strong></label>
+                <select id="explorer-table-select">
+                  <option value="production">Crop Production (production)</option>
+                  <option value="weather">Weather &amp; Rainfall (weather)</option>
+                  <option value="soil">Soil Indicators (soil)</option>
+                  <option value="market">Agricultural Market Prices (market_prices)</option>
+                </select>
+                <span id="explorer-row-badge" style="font-size:0.8rem; color:var(--agri-muted);"></span>
+              </div>
+              <button type="button" id="btn-export-csv" class="btn btn-outline">Download Filtered CSV</button>
+            </div>
+            <div id="explorer-table-wrap" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span id="footer-coverage">AgriInsight Analytics · Interactive Browser Explorer</span>
+          <span>Missing values preserved as NULL | Correlation != Causation | <a href="https://rajvardhan0105.github.io/My-Portfolio/" style="color:var(--agri-primary); font-weight:600;">Rajvardhan Singh Portfolio</a></span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
