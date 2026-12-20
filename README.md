@@ -1,9 +1,13 @@
 # AgriInsight Analytics
 
+[![Live Explorer](https://img.shields.io/badge/Live%20Explorer-GitHub%20Pages-1B4332?logo=githubpages&logoColor=white)](https://rajvardhan0105.github.io/AgriInsight-Analytics/)
 ![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-1B4332?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.36+-FF4B4B?logo=streamlit&logoColor=white)
 ![SQLite](https://img.shields.io/badge/Database-SQLite%20%2F%20MySQL-2D6A4F)
 ![Tests](https://img.shields.io/badge/Pytest-21%20Passing-15803D)
+
+> **Live Interactive Browser Explorer (GitHub Pages):** [https://rajvardhan0105.github.io/AgriInsight-Analytics/](https://rajvardhan0105.github.io/AgriInsight-Analytics/)  
+> Explore the real `data/processed/*.csv` datasets, Punjab benchmark, monsoon anomalies, soil N-P-K bands, seasonal mandi indices, and sample PDF/Excel reports directly in your browser. Run `streamlit run app.py` (or Docker / Streamlit Cloud) for the full 10-page Python edition with Argon2 RBAC, Cleaning Studio, and Scikit-Learn forecasting.
 
 **Agricultural Data Analytics & Crop Productivity Intelligence System**  
 *BCA Final-Year Major Project*
